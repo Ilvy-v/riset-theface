@@ -128,7 +128,7 @@ if (DESIGNS.length > 1) DESIGNS.forEach((d, n) => {
 });
 
 const el = renderer.domElement, pts = new Map(); let lastD = 0;
-el.style.touchAction = 'none';
+el.style.touchAction = 'pan-y';
 el.addEventListener('pointerdown', e => {
   el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
   auto = false; syncAuto(); $('hint').style.opacity = 0;
