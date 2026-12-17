@@ -9,7 +9,7 @@ label{display:flex;gap:8px;align-items:center;min-height:36px}input[type=text],i
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}figure{margin:0;background:#f7f7f2;border-radius:12px;padding:12px;text-align:center}figure img{width:100%;height:220px;object-fit:contain;cursor:zoom-in}
 .bar{height:8px;background:#eee;border-radius:4px}.bar i{display:block;height:100%;background:var(--y);border-radius:4px}.nav{display:flex;justify-content:space-between;margin-top:24px}
 .err{color:#a40000;font-weight:600}dialog{max-width:95vw;border:0;border-radius:12px}dialog img{max-width:100%;max-height:80vh}iframe{width:100%;height:520px;border:1px solid #ddd;border-radius:12px}
-</style></head><body><header>THE FACE · Riset Kemasan</header><main id="app">Memuat…</main>
+</style></head><body><header>THE FACE · Riset Kemasan</header><img src="img/header.jpg" alt="" onerror="this.remove()" style="display:block;width:calc(100% - 48px);max-width:852px;height:auto;margin:16px auto 0;border-radius:12px"><main id="app">Memuat…</main>
 <dialog id="z"><img alt=""><form method="dialog"><button>Tutup</button></form></dialog>
 <script src="config.js"></script><script>
 const $=s=>document.querySelector(s),app=$('#app'),KEY='tf';
@@ -38,7 +38,7 @@ function butir(q){
 const isi=n=>Q.filter(q=>q.sesi==n);
 function tampil(){
   const n=S.s;simpan();
-  if(!n){app.innerHTML=`<img src="img/header.jpg" alt="" style="width:100%;height:auto;border-radius:12px" onerror="this.remove()"><h1>Integrasi Design Thinking dan Brand Trust Framework pada Redesain Kemasan Skincare The Face</h1><p>Waktu pengisian sekitar 8–10 menit.</p><button data-go="1">Mulai isi kuesioner</button>`;return}
+  if(!n){app.innerHTML=`<h1>Integrasi Design Thinking dan Brand Trust Framework pada Redesain Kemasan Skincare The Face</h1><p>Waktu pengisian sekitar 8–10 menit.</p><button data-go="1">Mulai isi kuesioner</button>`;return}
   app.innerHTML=`<div class="bar"><i style="width:${n/6*100}%"></i></div><p>Sesi ${n} dari 6</p><h2>${judul[n-1]}</h2><p>${petunjuk[n-1]}</p>`
    +(n==5?`<div id="tiga"><h2>Lihat model 3D</h2>${[['box-cream','Box Cream'],['serum','Serum'],['facial-foam','Facial Wash']].map(([f,t])=>`<button class="o" data-3d="${f}">${t}</button> `).join('')}<div id="view"></div></div>`:'')+(n==2?galeri(lama):n==5?galeri(barus):'')+isi(n).map(butir).join('')
    +`<p class="err" role="alert" id="err"></p><div class="nav"><button class="o" data-go="${n-1}">Kembali</button><button id="next">${n==6?'Kirim jawaban':'Selanjutnya'}</button></div>`;
