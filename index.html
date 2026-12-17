@@ -1,0 +1,77 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset Kemasan The Face</title>
+<style>
+:root{--g:#0F5C1E;--y:#FFD83D}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#1F2A1F;background:#fff}
+header{padding:16px 24px;border-bottom:4px solid var(--g);color:var(--g);font-weight:800}main{max-width:900px;margin:auto;padding:24px}h1,h2{color:var(--g);line-height:1.25}
+button{min-height:44px;padding:0 24px;border-radius:22px;border:2px solid var(--g);background:var(--g);color:#fff;font:inherit;cursor:pointer}button.o{background:#fff;color:var(--g)}
+fieldset{border:0;border-bottom:1px solid #ddd;padding:16px 0;margin:0}legend{font-weight:600;float:left;width:100%;margin-bottom:8px}legend+*{clear:both}
+label{display:flex;gap:8px;align-items:center;min-height:36px}input[type=text],input[type=email],textarea{width:100%;padding:10px;font:inherit}
+.s{display:flex;gap:8px}.s label{flex:1;justify-content:center;flex-direction:column;border:1px solid #ccc;border-radius:8px;padding:6px}.ujung{display:flex;justify-content:space-between;font-size:13px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}figure{margin:0;background:#f7f7f2;border-radius:12px;padding:12px;text-align:center}figure img{width:100%;height:220px;object-fit:contain;cursor:zoom-in}
+.bar{height:8px;background:#eee;border-radius:4px}.bar i{display:block;height:100%;background:var(--y);border-radius:4px}.nav{display:flex;justify-content:space-between;margin-top:24px}
+.err{color:#a40000;font-weight:600}dialog{max-width:95vw;border:0;border-radius:12px}dialog img{max-width:100%;max-height:80vh}iframe{width:100%;height:520px;border:1px solid #ddd;border-radius:12px}
+</style></head><body><header>THE FACE · Riset Kemasan</header><main id="app">Memuat…</main>
+<dialog id="z"><img alt=""><form method="dialog"><button>Tutup</button></form></dialog>
+<script src="config.js"></script><script>
+const $=s=>document.querySelector(s),app=$('#app'),KEY='tf';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const baru=()=>({id:crypto.randomUUID(),mulai:Date.now(),s:0,a:{}});
+let Q=[],S=baru();
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const simpan=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const judul=['Profil Responden','Penilaian Kemasan Lama','Preferensi Desain Kemasan','Brand Trust','Penilaian Kemasan Baru','Penutup'];
+const petunjuk=['Peneliti: Silvia Anggraini, S1 DKV, Universitas STEKOM. Jawaban hanya untuk keperluan akademik.','Amati kemasan yang beredar saat ini, lalu nilai sebagai satu lini produk.','Pilih yang paling sesuai dengan preferensi Anda.','Faktor yang membangun kepercayaan Anda terhadap merek skincare secara umum.','Amati desain baru, lalu nilai sebagai satu lini produk.','Terima kasih, tinggal sedikit lagi.'];
+const galeri=l=>'<div class="g">'+l.map(([f,t])=>`<figure><img src="img/${f}.jpg" alt="${t}"><figcaption>${t}</figcaption></figure>`).join('')+'</div>';
+const lama=[['lama_cream','Day & Night Cream'],['lama_serum','Serum Whitening'],['lama_foam','Facial Wash']];
+const barus=[['day','Day Cream'],['night','Night Cream'],['box','Box Day & Night Cream'],['serum','Botol Serum'],['serumbox','Box Serum'],['foam','Facial Wash']];
+function butir(q){
+  const k=esc(q.kode),v=S.a[q.kode],o=String(q.opsi).split('|');
+  const pilih=(t,val,on,isi)=>`<label><input type="${t}" name="${k}" value="${esc(val)}" ${on?'checked':''}>${esc(isi)}</label>`;
+  let h;
+  if(q.tipe==='skala')h=`<div class="s">${[1,2,3,4,5].map(n=>pilih('radio',n,v===n,n)).join('')}</div><div class="ujung"><span>1 = ${esc(o[0])}</span><span>5 = ${esc(o[1])}</span></div>`;
+  else if(q.tipe==='radio'||q.tipe==='check'){
+    const ada=[].concat(v||[]),lain=ada.find(x=>String(x).startsWith('Lainnya'));
+    h=o.map(x=>pilih(q.tipe==='radio'?'radio':'checkbox',x,ada.includes(x)||(x==='Lainnya'&&!!lain),x)).join('');
+    if(lain)h+=`<input type="text" data-lain="${k}" placeholder="Sebutkan" value="${esc(lain.slice(9))}">`;
+  } else h=q.tipe==='panjang'?`<textarea name="${k}" rows="4">${esc(v||'')}</textarea>`:`<input type="${q.tipe==='email'?'email':'text'}" name="${k}" value="${esc(v||'')}">`;
+  return `<fieldset id="f-${k}"><legend>${esc(q.teks)}${q.wajib==1?' *':' (opsional)'}</legend>${h}</fieldset>`;
+}
+const isi=n=>Q.filter(q=>q.sesi==n);
+const lengkap5=()=>isi(5).every(q=>q.wajib!=1||S.a[q.kode]);
+function tampil(){
+  const n=S.s;simpan();
+  if(!n){app.innerHTML=`<img src="img/header.jpg" alt="" style="width:100%;aspect-ratio:4/1;object-fit:cover" onerror="this.remove()"><h1>Integrasi Design Thinking dan Brand Trust Framework pada Redesain Kemasan Skincare The Face</h1><p>Waktu pengisian sekitar 8–10 menit.</p><button data-go="1">Mulai isi kuesioner</button>`;return}
+  app.innerHTML=`<div class="bar"><i style="width:${n/6*100}%"></i></div><p>Sesi ${n} dari 6</p><h2>${judul[n-1]}</h2><p>${petunjuk[n-1]}</p>`
+   +(n==2?galeri(lama):n==5?galeri(barus):'')+isi(n).map(butir).join('')
+   +(n==5?`<div id="tiga" ${lengkap5()?'':'hidden'}><h2>Lihat model 3D</h2>${[['box-cream','Box Cream'],['serum','Serum'],['facial-foam','Facial Wash']].map(([f,t])=>`<button class="o" data-3d="${f}">${t}</button> `).join('')}<div id="view"></div></div>`:'')
+   +`<p class="err" role="alert" id="err"></p><div class="nav"><button class="o" data-go="${n-1}">Kembali</button><button id="next">${n==6?'Kirim jawaban':'Selanjutnya'}</button></div>`;
+}
+const kirim=d=>fetch(API,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
+function akhir(t,p){app.innerHTML=`<h1>${t}</h1><p>${p}</p>`}
+async function lanjut(btn){
+  const qs=isi(S.s),stop=qs.find(q=>q.stop_jika&&S.a[q.kode]===q.stop_jika);
+  if(stop){kirim({tersaring:stop.kode}).catch(()=>{});S=baru();simpan();return akhir('Terima kasih','Anda belum memenuhi kriteria responden penelitian ini.')}
+  const salah=qs.find(q=>{const v=S.a[q.kode];if(!v||!v.length)return q.wajib==1;return (q.tipe==='email'&&!/^\S+@\S+\.\S+$/.test(v))||[].concat(v).includes('Lainnya: ')});
+  if(salah){$('#err').textContent='Lengkapi dengan benar: '+salah.teks;$('#f-'+salah.kode).scrollIntoView({behavior:'smooth'});return}
+  if(S.s<6){S.s++;tampil();scrollTo(0,0);return}
+  btn.disabled=true;btn.textContent='Mengirim…';
+  try{const r=await kirim({id:S.id,mulai:S.mulai,jawaban:S.a});if(!r.ok)throw Error(r.pesan);S=baru();simpan();akhir('Jawaban terkirim','Terima kasih telah berpartisipasi.')}
+  catch(e){btn.disabled=false;btn.textContent='Kirim jawaban';$('#err').textContent='Gagal mengirim, coba lagi. '+e.message}
+}
+app.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.go!==undefined){S.s=+t.dataset.go;tampil();scrollTo(0,0)}
+  else if(t.id==='next')lanjut(t);
+  else if(t.dataset['3d'])$('#view').innerHTML=`<iframe sandbox="allow-scripts" title="Model 3D" src="3d/${t.dataset['3d']}.html"></iframe>`;
+  else if(t.matches('figure img')){$('#z img').src=t.src;$('#z').showModal()}
+});
+app.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.lain){const k=t.dataset.lain,v='Lainnya: '+t.value,a=S.a[k];S.a[k]=Array.isArray(a)?a.map(x=>x.startsWith('Lainnya')?v:x):v;return simpan()}
+  const q=Q.find(q=>q.kode===t.name);if(!q)return;
+  if(q.tipe==='check')S.a[q.kode]=[...document.getElementsByName(t.name)].filter(i=>i.checked).map(i=>i.value==='Lainnya'?'Lainnya: ':i.value);
+  else S.a[q.kode]=q.tipe==='skala'?+t.value:t.value==='Lainnya'&&q.tipe==='radio'?'Lainnya: ':t.value;
+  simpan();
+  if(t.value==='Lainnya'){const y=scrollY;tampil();scrollTo(0,y)}
+  if(S.s==5)$('#tiga').hidden=!lengkap5();
+});
+if(!API)akhir('Belum terhubung','Isi URL Web App di config.js (lihat README).');
+else fetch(API).then(r=>r.json()).then(d=>{Q=d;tampil()}).catch(()=>akhir('Gagal memuat','Periksa koneksi, lalu muat ulang halaman.'));
+</script></body></html>
