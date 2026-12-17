@@ -50,7 +50,7 @@ function akhir(t,p){app.innerHTML=`<h1>${t}</h1><p>${p}</p>`}
 async function lanjut(btn){
   const qs=isi(S.s),stop=qs.find(q=>q.stop_jika&&S.a[q.kode]===q.stop_jika);
   if(stop){kirim({tersaring:stop.kode}).catch(()=>{});S=baru();simpan();return akhir('Terima kasih','Anda belum memenuhi kriteria responden penelitian ini.')}
-  const salah=qs.find(q=>{const v=S.a[q.kode];if(!v||!v.length)return q.wajib==1;return (q.tipe==='email'&&!/^\S+@\S+\.\S+$/.test(v))||[].concat(v).includes('Lainnya: ')});
+  const salah=qs.find(q=>{const v=S.a[q.kode];if(v===undefined||v===''||v.length===0)return q.wajib==1;return (q.tipe==='email'&&!/^\S+@\S+\.\S+$/.test(v))||[].concat(v).includes('Lainnya: ')});
   if(salah){$('#err').textContent='Lengkapi dengan benar: '+salah.teks;$('#f-'+salah.kode).scrollIntoView({behavior:'smooth'});return}
   if(S.s<6){S.s++;tampil();scrollTo(0,0);return}
   btn.disabled=true;btn.textContent='Mengirim…';
