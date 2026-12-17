@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset Kemasan The Face</title>
 <style>
-:root{--g:#0F5C1E;--y:#FFD83D}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#1F2A1F;background:#fff}
+:root{--g:#0F5C1E;--y:#FFD83D}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#1F2A1F;min-height:100vh;background:#fff linear-gradient(180deg,#fff 30%,#FFF0A6) fixed}.s label{background:#fff}
 header{padding:16px 24px;border-bottom:4px solid var(--g);color:var(--g);font-weight:800}main{max-width:900px;margin:auto;padding:24px}h1,h2{color:var(--g);line-height:1.25}
 button{min-height:44px;padding:0 24px;border-radius:22px;border:2px solid var(--g);background:var(--g);color:#fff;font:inherit;cursor:pointer}button.o{background:#fff;color:var(--g)}
 fieldset{border:0;border-bottom:1px solid #ddd;padding:16px 0;margin:0}legend{font-weight:600;float:left;width:100%;margin-bottom:8px}legend+*{clear:both}
@@ -36,13 +36,11 @@ function butir(q){
   return `<fieldset id="f-${k}"><legend>${esc(q.teks)}${q.wajib==1?' *':' (opsional)'}</legend>${h}</fieldset>`;
 }
 const isi=n=>Q.filter(q=>q.sesi==n);
-const lengkap5=()=>isi(5).every(q=>q.wajib!=1||S.a[q.kode]);
 function tampil(){
   const n=S.s;simpan();
-  if(!n){app.innerHTML=`<img src="img/header.jpg" alt="" style="width:100%;aspect-ratio:4/1;object-fit:cover" onerror="this.remove()"><h1>Integrasi Design Thinking dan Brand Trust Framework pada Redesain Kemasan Skincare The Face</h1><p>Waktu pengisian sekitar 8–10 menit.</p><button data-go="1">Mulai isi kuesioner</button>`;return}
+  if(!n){app.innerHTML=`<img src="img/header.jpg" alt="" style="width:100%;height:auto;border-radius:12px" onerror="this.remove()"><h1>Integrasi Design Thinking dan Brand Trust Framework pada Redesain Kemasan Skincare The Face</h1><p>Waktu pengisian sekitar 8–10 menit.</p><button data-go="1">Mulai isi kuesioner</button>`;return}
   app.innerHTML=`<div class="bar"><i style="width:${n/6*100}%"></i></div><p>Sesi ${n} dari 6</p><h2>${judul[n-1]}</h2><p>${petunjuk[n-1]}</p>`
-   +(n==2?galeri(lama):n==5?galeri(barus):'')+isi(n).map(butir).join('')
-   +(n==5?`<div id="tiga" ${lengkap5()?'':'hidden'}><h2>Lihat model 3D</h2>${[['box-cream','Box Cream'],['serum','Serum'],['facial-foam','Facial Wash']].map(([f,t])=>`<button class="o" data-3d="${f}">${t}</button> `).join('')}<div id="view"></div></div>`:'')
+   +(n==5?`<div id="tiga"><h2>Lihat model 3D</h2>${[['box-cream','Box Cream'],['serum','Serum'],['facial-foam','Facial Wash']].map(([f,t])=>`<button class="o" data-3d="${f}">${t}</button> `).join('')}<div id="view"></div></div>`:'')+(n==2?galeri(lama):n==5?galeri(barus):'')+isi(n).map(butir).join('')
    +`<p class="err" role="alert" id="err"></p><div class="nav"><button class="o" data-go="${n-1}">Kembali</button><button id="next">${n==6?'Kirim jawaban':'Selanjutnya'}</button></div>`;
 }
 const kirim=d=>fetch(API,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
@@ -70,7 +68,6 @@ app.addEventListener('input',e=>{const t=e.target;
   else S.a[q.kode]=q.tipe==='skala'?+t.value:t.value==='Lainnya'&&q.tipe==='radio'?'Lainnya: ':t.value;
   simpan();
   if(t.value==='Lainnya'){const y=scrollY;tampil();scrollTo(0,y)}
-  if(S.s==5)$('#tiga').hidden=!lengkap5();
 });
 if(!API)akhir('Belum terhubung','Isi URL Web App di config.js (lihat README).');
 else fetch(API).then(r=>r.json()).then(d=>{Q=d;tampil()}).catch(()=>akhir('Gagal memuat','Periksa koneksi, lalu muat ulang halaman.'));
